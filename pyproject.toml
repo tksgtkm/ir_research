@@ -1,0 +1,23 @@
+[project]
+name = "ir-research"
+version = "0.1.0"
+description = "Local infrastructure for reproducible information retrieval experiments"
+readme = "README.md"
+requires-python = ">=3.15,<3.16"
+dependencies = ["psycopg[binary]>=3.2,<4"]
+
+[dependency-groups]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+ir-check = "ir_research.services:main"
+ir-smoke = "ir_research.smoke:main"
+
+[build-system]
+requires = ["uv_build>=0.10,<0.15"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration'"
+markers = ["integration: requires the local Compose services"]
